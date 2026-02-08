@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ร้านอาหารและการร้องเรียน</title>
+    <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>ร้านอาหารและจำนวนการร้องเรียน</h1>
+            <nav>
+                <a href="../index.html">หน้าแรก</a>
+                <a href="complaints-list.html">รายการร้องเรียน</a>
+            </nav>
+        </header>
+
+        <main>
+            <h2>ร้านอาหารและจำนวนการร้องเรียน</h2>
+            <p style="color: #666; margin-bottom: 20px;">แสดงร้านอาหารทั้งหมดพร้อมจำนวนการร้องเรียนของแต่ละร้าน</p>
+            
+            <div id="stalls-container">
+                <!-- Mock Data - จะถูกแทนที่ด้วย JavaScript จาก Controller -->
+                
+                <!-- โรงอาหารกลาง -->
+                <h3 style="color: #333; margin-top: 30px; margin-bottom: 15px;">โรงอาหารกลาง</h3>
+                
+                <!-- Stall Card 1 -->
+                <div class="stall-card">
+                    <div class="stall-header">
+                        <div>
+                            <div class="stall-name">ร้านข้าวแกง</div>
+                            <div class="stall-location">อาคาร 1 ชั้น 1</div>
+                            <div class="stall-canteen">โรงอาหารกลาง</div>
+                        </div>
+                        <div class="complaint-count high">
+                            3 รายการ
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Stall Card 2 -->
+                <div class="stall-card">
+                    <div class="stall-header">
+                        <div>
+                            <div class="stall-name">ร้านก่วยเตี๋ยว</div>
+                            <div class="stall-location">อาคาร 1 ชั้น 1</div>
+                            <div class="stall-canteen">โรงอาหารกลาง</div>
+                        </div>
+                        <div class="complaint-count medium">
+                            2 รายการ
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Stall Card 3 -->
+                <div class="stall-card">
+                    <div class="stall-header">
+                        <div>
+                            <div class="stall-name">ร้านอาหารตามสั่ง</div>
+                            <div class="stall-location">อาคาร 1 ชั้น 1</div>
+                            <div class="stall-canteen">โรงอาหารกลาง</div>
+                        </div>
+                        <div class="complaint-count low">
+                            1 รายการ
+                        </div>
+                    </div>
+                </div>
+
+                <!-- โรงอาหารวิศวกรรม -->
+                <h3 style="color: #333; margin-top: 30px; margin-bottom: 15px;">โรงอาหารวิศวกรรม</h3>
+                
+                <!-- Stall Card 4 -->
+                <div class="stall-card">
+                    <div class="stall-header">
+                        <div>
+                            <div class="stall-name">ร้านเครื่องดื่ม</div>
+                            <div class="stall-location">อาคารวิศวกรรมศาสตร์</div>
+                            <div class="stall-canteen">โรงอาหารวิศวกรรม</div>
+                        </div>
+                        <div class="complaint-count low">
+                            0 รายการ
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Stall Card 5 -->
+                <div class="stall-card">
+                    <div class="stall-header">
+                        <div>
+                            <div class="stall-name">ร้านข้าวมันไก่</div>
+                            <div class="stall-location">อาคารวิศวกรรมศาสตร์</div>
+                            <div class="stall-canteen">โรงอาหารวิศวกรรม</div>
+                        </div>
+                        <div class="complaint-count medium">
+                            2 รายการ
+                        </div>
+                    </div>
+                </div>
+
+                <!-- โรงอาหารหอพัก -->
+                <h3 style="color: #333; margin-top: 30px; margin-bottom: 15px;">โรงอาหารหอพัก</h3>
+                
+                <!-- Stall Card 6 -->
+                <div class="stall-card">
+                    <div class="stall-header">
+                        <div>
+                            <div class="stall-name">ร้านอาหารเช้า</div>
+                            <div class="stall-location">หอพักนักศึกษา</div>
+                            <div class="stall-canteen">โรงอาหารหอพัก</div>
+                        </div>
+                        <div class="complaint-count low">
+                            0 รายการ
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- โหลด Model -->
+    <script src="../Module/Database.js"></script>
+    <script src="../Module/Canteen.js"></script>
+    <script src="../Module/Stall.js"></script>
+    <script src="../Module/Complaint.js"></script>
+    
+    <!-- โหลด View -->
+    <script src="../View/StallView.js"></script>
+    
+    <!-- โหลด Controller -->
+    <script src="../Controller/StallController.js"></script>
+    
+    <script>
+        // เริ่มต้นระบบเมื่อหน้าโหลดเสร็จ
+        document.addEventListener('DOMContentLoaded', async function() {
+            // ตรวจสอบว่ามีข้อมูลหรือไม่
+            if (!Database.hasData()) {
+                // ถ้าไม่มีข้อมูล ให้โหลดจาก data.json
+                console.log('⚠️ ไม่พบข้อมูลใน localStorage, กำลังโหลดจาก data.json...');
+                const success = await Database.initializeData();
+                if (!success) {
+                    alert('❌ ไม่สามารถโหลดข้อมูลได้\n\nกรุณาตรวจสอบว่าไฟล์ data.json อยู่ในตำแหน่งที่ถูกต้อง');
+                    return;
+                }
+            }
+            
+            // แสดงร้านอาหารพร้อมจำนวนการร้องเรียน
+            StallController.displayStallsWithComplaintCount();
+        });
+    </script>
+</body>
+</html>

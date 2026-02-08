@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>รายละเอียดการร้องเรียน</title>
+    <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>รายละเอียดการร้องเรียน</h1>
+            <nav>
+                <a href="complaints-list.html">ย้อนกลับ</a>
+            </nav>
+        </header>
+
+        <main>
+            <!-- Complaint Detail -->
+            <div id="complaint-detail-container">
+                <!-- Mock Data - จะถูกแทนที่ด้วย JavaScript จาก Controller -->
+                <div class="detail-box">
+                    <h2>รายละเอียดการร้องเรียน</h2>
+                    
+                    <div class="detail-row">
+                        <div class="detail-label">รหัสร้องเรียน:</div>
+                        <div class="detail-value">#001</div>
+                    </div>
+
+                    <div class="detail-row">
+                        <div class="detail-label">ร้านอาหาร:</div>
+                        <div class="detail-value">ร้านข้าวแกง</div>
+                    </div>
+
+                    <div class="detail-row">
+                        <div class="detail-label">โรงอาหาร:</div>
+                        <div class="detail-value">โรงอาหารกลาง (อาคาร 1 ชั้น 1)</div>
+                    </div>
+
+                    <div class="detail-row">
+                        <div class="detail-label">วันที่ร้องเรียน:</div>
+                        <div class="detail-value">8 กุมภาพันธ์ 2026</div>
+                    </div>
+
+                    <div class="detail-row">
+                        <div class="detail-label">ประเภทปัญหา:</div>
+                        <div class="detail-value">
+                            <span class="complaint-type">คุณภาพอาหาร</span>
+                        </div>
+                    </div>
+
+                    <div class="detail-row">
+                        <div class="detail-label">รายละเอียด:</div>
+                        <div class="detail-value">อาหารไม่สดใหม่ ผักเหลือง พบเห็นแมลงวันบริเวณอาหาร ซึ่งส่งผลกระทบต่อความเชื่อมั่นในการบริโภคอาหาร</div>
+                    </div>
+
+                    <div class="detail-row">
+                        <div class="detail-label">สถานะ:</div>
+                        <div class="detail-value">
+                            <span class="complaint-status status-pending">รอตรวจสอบ</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Responses Section -->
+            <div id="responses-container">
+                <h2>การตอบกลับ</h2>
+                
+                <!-- Mock Data จะถูกแทนที่ด้วย JavaScript จาก Controller -->
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="actions">
+                <button class="btn-success" id="btn-add-response">
+                    เพิ่มการตอบกลับ
+                </button>
+            </div>
+        </main>
+    </div>
+
+    <!-- โหลด Model -->
+    <script src="../Module/Database.js"></script>
+    <script src="../Module/Canteen.js"></script>
+    <script src="../Module/Stall.js"></script>
+    <script src="../Module/Complaint.js"></script>
+    <script src="../Module/Response.js"></script>
+    
+    <!-- โหลด View -->
+    <script src="../View/ComplaintView.js"></script>
+    <script src="../View/ResponseView.js"></script>
+    
+    <!-- โหลด Controller -->
+    <script src="../Controller/ComplaintController.js"></script>
+    <script src="../Controller/ResponseController.js"></script>
+    
+    <script>
+        // ดึง ID จาก URL parameter
+        const urlParams = new URLSearchParams(window.location.search);
+        const complaintId = parseInt(urlParams.get('id'));
+
+        // เริ่มต้นระบบเมื่อหน้าโหลดเสร็จ
+        document.addEventListener('DOMContentLoaded', async function() {
+            // ตรวจสอบว่ามีข้อมูลหรือไม่
+            if (!Database.hasData()) {
+                console.log('⚠️ ไม่พบข้อมูลใน localStorage, กำลังโหลดจาก data.json...');
+                const success = await Database.initializeData();
+                if (!success) {
+                    alert('❌ ไม่สามารถโหลดข้อมูลได้');
+                    window.location.href = '../index.html';
+                    return;
+                }
+            }
+            
+            if (complaintId) {
+                // แสดงรายละเอียดการร้องเรียน
+                ComplaintController.displayComplaintDetail(complaintId);
+                
+                // แสดงการตอบกลับ
+                ResponseController.displayResponses(complaintId);
+                
+                // ตั้งค่าปุ่ม "เพิ่มการตอบกลับ"
+                const btnAddResponse = document.getElementById('btn-add-response');
+                if (btnAddResponse) {
+                    btnAddResponse.onclick = function() {
+                        window.location.href = `complaint-response.html?id=${complaintId}`;
+                    };
+                }
+            } else {
+                alert('ไม่พบรหัสการร้องเรียน');
+                window.location.href = 'complaints-list.html';
+            }
+        });
+    </script>
+</body>
+</html>

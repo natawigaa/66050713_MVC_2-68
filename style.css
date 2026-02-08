@@ -1,0 +1,473 @@
+/* style.css - ไฟล์ CSS สำหรับตกแต่งหน้าเว็บ */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: #f5f5f5;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    background: white;
+    border: 1px solid #ddd;
+    padding: 30px;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 40px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #ddd;
+}
+
+header h1 {
+    color: #333;
+    margin-bottom: 10px;
+}
+
+header p {
+    color: #666;
+}
+
+nav {
+    margin-top: 20px;
+}
+
+nav a {
+    margin: 0 10px;
+    padding: 10px 20px;
+    background: #007bff;
+    color: white;
+    text-decoration: none;
+    border: 1px solid #007bff;
+}
+
+nav a:hover {
+    background: #0056b3;
+    border-color: #0056b3;
+}
+
+
+
+.menu-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+    margin-bottom: 40px;
+}
+
+.menu-card {
+    padding: 30px;
+    background: #007bff;
+    color: white;
+    text-decoration: none;
+    border: 1px solid #007bff;
+    text-align: center;
+}
+
+.menu-card:hover {
+    background: #0056b3;
+}
+
+.init-section {
+    text-align: center;
+    padding: 20px;
+    background: #f8f9fa;
+    border-radius: 10px;
+}
+
+button {
+    margin: 10px;
+    padding: 12px 25px;
+    border: 1px solid #ccc;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+#btn-init-data {
+    background: #28a745;
+    color: white;
+}
+
+#btn-init-data:hover {
+    background: #218838;
+}
+
+#btn-clear-data {
+    background: #dc3545;
+    color: white;
+}
+
+#btn-clear-data:hover {
+    background: #c82333;
+}
+
+/* Complaint Card Styles */
+.complaint-card {
+    background: white;
+    border: 1px solid #ddd;
+    padding: 20px;
+    margin-bottom: 15px;
+}
+
+.complaint-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.complaint-id {
+    font-size: 14px;
+    color: #666;
+    font-weight: bold;
+}
+
+.complaint-date {
+    font-size: 14px;
+    color: #999;
+}
+
+.complaint-title {
+    font-size: 18px;
+    font-weight: bold;
+    color: #333;
+    margin-bottom: 8px;
+}
+
+.complaint-type {
+    display: inline-block;
+    padding: 5px 12px;
+    background: #f0f0f0;
+    border: 1px solid #ddd;
+    font-size: 13px;
+    color: #555;
+    margin-bottom: 10px;
+}
+
+.complaint-description {
+    color: #666;
+    line-height: 1.6;
+    margin-bottom: 10px;
+}
+
+.complaint-status {
+    display: inline-block;
+    padding: 5px 15px;
+    border: 1px solid;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.status-pending {
+    background: #fff;
+    color: #e73912;
+    border-color: #e73912;
+}
+
+.status-completed {
+    background: #fff;
+    color: #28a745;
+    border-color: #28a745;
+}
+
+.complaint-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 15px;
+    padding-top: 15px;
+    border-top: 1px solid #f0f0f0;
+}
+
+.btn-view-detail {
+    background: #007bff;
+    color: white;
+    padding: 8px 20px;
+    text-decoration: none;
+    border: 1px solid #007bff;
+    font-size: 14px;
+}
+
+.btn-view-detail:hover {
+    background: #0056b3;
+}
+
+/* Detail Page Styles */
+.detail-box {
+    background: #f8f9fa;
+    border: 1px solid #ddd;
+    padding: 25px;
+    margin-bottom: 25px;
+}
+
+.detail-row {
+    display: flex;
+    margin-bottom: 15px;
+    border-bottom: 1px solid #e0e0e0;
+    padding-bottom: 15px;
+}
+
+.detail-row:last-child {
+    border-bottom: none;
+    margin-bottom: 0;
+    padding-bottom: 0;
+}
+
+.detail-label {
+    font-weight: bold;
+    color: #555;
+    min-width: 150px;
+}
+
+.detail-value {
+    color: #333;
+    flex: 1;
+}
+
+/* Response Card Styles */
+.response-card {
+    background: #f8f9fa;
+    border: 1px solid #ddd;
+    border-left: 3px solid #007bff;
+    padding: 15px;
+    margin-bottom: 15px;
+}
+
+.response-header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 10px;
+}
+
+.response-date {
+    font-size: 13px;
+    color: #666;
+    font-weight: bold;
+}
+
+.response-message {
+    color: #333;
+    line-height: 1.6;
+}
+
+.no-responses {
+    text-align: center;
+    padding: 30px;
+    color: #999;
+    font-style: italic;
+}
+
+/* Form Styles */
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+    color: #333;
+}
+
+.form-group input,
+.form-group textarea,
+.form-group select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    font-size: 15px;
+    font-family: inherit;
+}
+
+.form-group textarea {
+    resize: vertical;
+    min-height: 120px;
+}
+
+.form-group input:focus,
+.form-group textarea:focus,
+.form-group select:focus {
+    outline: none;
+    border-color: #007bff;
+}
+
+.form-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 25px;
+}
+
+.btn-primary {
+    background: #007bff;
+    color: white;
+    padding: 12px 30px;
+    border: 1px solid #007bff;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+.btn-primary:hover {
+    background: #0056b3;
+}
+
+.btn-secondary {
+    background: #6c757d;
+    color: white;
+    padding: 12px 30px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+.btn-secondary:hover {
+    background: #5a6268;
+}
+
+.btn-success {
+    background: #28a745;
+    color: white;
+    padding: 12px 30px;
+    border: 1px solid #28a745;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+.btn-success:hover {
+    background: #218838;
+}
+
+/* Stall Card Styles */
+.stall-card {
+    background: white;
+    border: 1px solid #ddd;
+    padding: 20px;
+    margin-bottom: 15px;
+}
+
+.stall-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.stall-name {
+    font-size: 20px;
+    font-weight: bold;
+    color: #333;
+}
+
+.complaint-count {
+    background: #f0f0f0;
+    color: #333;
+    padding: 8px 15px;
+    border: 1px solid #ddd;
+    font-weight: bold;
+}
+
+.complaint-count.high {
+    background: #fff;
+    color: #dc3545;
+    border-color: #dc3545;
+}
+
+.complaint-count.medium {
+    background: #fff;
+    color: #ffc107;
+    border-color: #ffc107;
+}
+
+.complaint-count.low {
+    background: #fff;
+    color: #28a745;
+    border-color: #28a745;
+}
+
+/* Status-based colors (ตอบหมดแล้ว = เขียว, มีรอตอบ = แดง) */
+.complaint-count.resolved {
+    background: #fff;
+    color: #28a745;
+    border-color: #28a745;
+}
+
+.complaint-count.pending {
+    background: #fff;
+    color: #dc3545;
+    border-color: #dc3545;
+}
+
+.stall-location {
+    color: #666;
+    font-size: 14px;
+    margin-bottom: 5px;
+}
+
+.stall-canteen {
+    color: #999;
+    font-size: 13px;
+}
+
+/* Actions Section */
+.actions {
+    margin-top: 25px;
+    text-align: center;
+}
+
+/* Empty State */
+.empty-state {
+    text-align: center;
+    padding: 60px 20px;
+    color: #999;
+}
+
+.empty-state h3 {
+    font-size: 24px;
+    margin-bottom: 10px;
+}
+
+.empty-state p {
+    font-size: 16px;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .container {
+        padding: 15px;
+    }
+
+    .menu-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .complaint-footer {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .detail-row {
+        flex-direction: column;
+    }
+
+    .detail-label {
+        margin-bottom: 5px;
+    }
+
+    .form-actions {
+        flex-direction: column;
+    }
+
+    .form-actions button {
+        width: 100%;
+    }
+}

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ระบบจัดการร้องเรียนโรงอาหาร</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>ระบบจัดการร้องเรียนโรงอาหาร</h1>
+            <p>ระบบจัดการการร้องเรียนร้านอาหารในโรงอาหาร</p>
+        </header>
+
+        <main>
+            <div class="menu-grid">
+                <a href="View/complaints-list.html" class="menu-card">
+                    <h2>รายการร้องเรียนทั้งหมด</h2>
+                    <p>ดูและจัดการการร้องเรียนทั้งหมด</p>
+                </a>
+
+                <a href="View/stalls-list.html" class="menu-card">
+                    <h2>ร้านอาหาร</h2>
+                    <p>ดูร้านอาหารแลวจำนวนการร้องเรียน</p>
+                </a>
+            </div>
+
+            <!-- Sync Button -->
+            <div style="text-align: center; margin-top: 30px; padding: 20px; background: #f8f9fa; border-radius: 8px;">
+                <button 
+                    onclick="syncData()" 
+                    style="padding: 12px 24px; background: #007bff; color: white; border: none; border-radius: 5px; cursor: pointer; font-size: 14px; font-weight: bold;"
+                >
+                    อัปเดตข้อมูลหลัก
+                </button>
+               
+            </div>
+        </main>
+    </div>
+
+    <!-- โหลด Model -->
+    <script src="Module/Database.js"></script>
+    
+    <!-- โหลด app.js -->
+    <script src="app.js"></script>
+</body>
+</html>

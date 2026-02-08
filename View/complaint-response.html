@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ตอบกลับการร้องเรียน</title>
+    <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>ตอบกลับการร้องเรียน</h1>
+            <nav>
+                <a href="#" id="btn-back">ย้อนกลับ</a>
+            </nav>
+        </header>
+
+        <main>
+            <!-- Complaint Summary -->
+            <div id="complaint-summary" class="detail-box" style="margin-bottom: 30px;">
+                <h3>⏳ กำลังโหลดข้อมูล...</h3>
+                <p style="color: #666;">กรุณารอสักครู่</p>
+            </div>
+
+            <!-- Response Form -->
+            <h2>เพิ่มการตอบกลับ</h2>
+            <form id="response-form">
+                <div class="form-group">
+                    <label for="response-message">ข้อความตอบกลับ: <span style="color: red;">*</span></label>
+                    <textarea 
+                        id="response-message" 
+                        name="message" 
+                        rows="8" 
+                        placeholder="กรุณากรอกข้อความตอบกลับ... (เช่น รายละเอียดการแก้ไข มาตรการที่จะดำเนินการ)"
+                        required
+                    ></textarea>
+                    <small style="color: #666; display: block; margin-top: 5px;">
+                        หมายเหตุ: เมื่อส่งการตอบกลับแล้ว สถานะจะเปลี่ยนเป็น "ดำเนินการแล้ว" โดยอัตโนมัติ
+                    </small>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn-success">
+                        ส่งการตอบกลับ
+                    </button>
+                    <button type="button" class="btn-secondary" id="btn-cancel" onclick="history.back()">
+                        ยกเลิก
+                    </button>
+                </div>
+            </form>
+        </main>
+    </div>
+
+    <!-- โหลด Model -->
+    <script src="../Module/Database.js"></script>
+    <script src="../Module/Canteen.js"></script>
+    <script src="../Module/Stall.js"></script>
+    <script src="../Module/Complaint.js"></script>
+    <script src="../Module/Response.js"></script>
+    
+    <!-- โหลด View -->
+    <script src="../View/ComplaintView.js"></script>
+    
+    <!-- โหลด Controller -->
+    <script src="../Controller/ResponseController.js"></script>
+    
+    <script>
+        // ดึง ID จาก URL parameter
+        const urlParams = new URLSearchParams(window.location.search);
+        const complaintId = parseInt(urlParams.get('id'));
+        
+        console.log('🔍 URL:', window.location.href);
+        console.log('🔍 URL Search:', window.location.search);
+        console.log('🔍 Complaint ID from URL:', urlParams.get('id'));
+        console.log('🔍 Complaint ID (parsed):', complaintId);
+
+        // เริ่มต้นระบบเมื่อหน้าโหลดเสร็จ
+        document.addEventListener('DOMContentLoaded', async function() {
+            // ตรวจสอบว่ามีข้อมูลหรือไม่
+            if (!Database.hasData()) {
+                console.log('⚠️ ไม่พบข้อมูลใน localStorage, กำลังโหลดจาก data.json...');
+                const success = await Database.initializeData();
+                if (!success) {
+                    alert('❌ ไม่สามารถโหลดข้อมูลได้');
+                    window.location.href = '../index.html';
+                    return;
+                }
+            }
+            
+            if (complaintId) {
+                // ตั้งค่าฟอร์มตอบกลับ
+                ResponseController.setupResponseForm(complaintId);
+                
+                // ตั้งค่าปุ่มย้อนกลับ
+                const btnBack = document.getElementById('btn-back');
+                if (btnBack) {
+                    btnBack.href = `complaint-detail.html?id=${complaintId}`;
+                }
+            } else {
+                alert('ไม่พบรหัสการร้องเรียน');
+                window.location.href = 'complaints-list.html';
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>รายการร้องเรียนทั้งหมด</title>
+    <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>รายการร้องเรียนทั้งหมด</h1>
+            <nav>
+                <a href="../index.html">หน้าแรก</a>
+                <a href="stalls-list.html">ร้านอาหาร</a>
+            </nav>
+        </header>
+
+        <main>
+            <h2>รายการร้องเรียนทั้งหมด</h2>
+            <div id="complaints-container">
+                <!-- Mock Data - จะถูกแทนที่ด้วย JavaScript จาก Controller -->
+                
+                <!-- Complaint Card 1 -->
+                <div class="complaint-card">
+                    <div class="complaint-header">
+                        <span class="complaint-id">#001</span>
+                        <span class="complaint-date">8 ก.พ. 2026</span>
+                    </div>
+                    <div class="complaint-type">คุณภาพอาหาร</div>
+                    <h3 class="complaint-title">ร้านข้าวแกง - โรงอาหารกลาง</h3>
+                    <p class="complaint-description">อาหารไม่สดใหม่ ผักเหลือง พบเห็นแมลงวันบริเวณอาหาร</p>
+                    <div class="complaint-footer">
+                        <span class="complaint-status status-pending">รอตรวจสอบ</span>
+                        <a href="complaint-detail.html?id=1" class="btn-view-detail">ดูรายละเอียด</a>
+                    </div>
+                </div>
+
+                <!-- Complaint Card 2 -->
+                <div class="complaint-card">
+                    <div class="complaint-header">
+                        <span class="complaint-id">#002</span>
+                        <span class="complaint-date">7 ก.พ. 2026</span>
+                    </div>
+                    <div class="complaint-type">การบริการ</div>
+                    <h3 class="complaint-title">ร้านก่วยเตี๋ยว - โรงอาหารกลาง</h3>
+                    <p class="complaint-description">พนักงานบริการไม่สุภาพ พูดจาหยาบคาย</p>
+                    <div class="complaint-footer">
+                        <span class="complaint-status status-completed">ดำเนินการแล้ว</span>
+                        <a href="complaint-detail.html?id=2" class="btn-view-detail">ดูรายละเอียด</a>
+                    </div>
+                </div>
+
+                <!-- Complaint Card 3 -->
+                <div class="complaint-card">
+                    <div class="complaint-header">
+                        <span class="complaint-id">#003</span>
+                        <span class="complaint-date">5 ก.พ. 2026</span>
+                    </div>
+                    <div class="complaint-type">ความสะอาด</div>
+                    <h3 class="complaint-title">ร้านอาหารตามสั่ง - โรงอาหารกลาง</h3>
+                    <p class="complaint-description">โต๊ะอาหารไม่สะอาด มีคราบอาหารติดอยู่ ถังขยะเต็ม</p>
+                    <div class="complaint-footer">
+                        <span class="complaint-status status-pending">รอตรวจสอบ</span>
+                        <a href="complaint-detail.html?id=3" class="btn-view-detail">ดูรายละเอียด</a>
+                    </div>
+                </div>
+
+                <!-- Complaint Card 4 -->
+                <div class="complaint-card">
+                    <div class="complaint-header">
+                        <span class="complaint-id">#004</span>
+                        <span class="complaint-date">3 ก.พ. 2026</span>
+                    </div>
+                    <div class="complaint-type">ราคา</div>
+                    <h3 class="complaint-title">ร้านข้าวมันไก่ - โรงอาหารวิศวกรรม</h3>
+                    <p class="complaint-description">ราคาแพงเกินไป ไม่เหมาะสมกับปริมาณอาหารที่ได้รับ</p>
+                    <div class="complaint-footer">
+                        <span class="complaint-status status-pending">รอตรวจสอบ</span>
+                        <a href="complaint-detail.html?id=4" class="btn-view-detail">ดูรายละเอียด</a>
+                    </div>
+                </div>
+
+                <!-- Empty State (ซ่อนเมื่อมีข้อมูล) -->
+                <!-- <div class="empty-state" style="display: none;">
+                    <h3>ไม่มีการร้องเรียน</h3>
+                    <p>ยังไม่มีการร้องเรียนในระบบ</p>
+                </div> -->
+            </div>
+        </main>
+    </div>
+
+    <!-- โหลด Model -->
+    <script src="../Module/Database.js"></script>
+    <script src="../Module/Canteen.js"></script>
+    <script src="../Module/Stall.js"></script>
+    <script src="../Module/Complaint.js"></script>
+    <script src="../Module/Response.js"></script>
+    
+    <!-- โหลด View -->
+    <script src="../View/ComplaintView.js"></script>
+    
+    <!-- โหลด Controller -->
+    <script src="../Controller/ComplaintController.js"></script>
+    
+    <script>
+        // เริ่มต้นระบบเมื่อหน้าโหลดเสร็จ
+        document.addEventListener('DOMContentLoaded', async function() {
+            // อ่าน storeId จาก URL (ถ้ามี)
+            const urlParams = new URLSearchParams(window.location.search);
+            const storeId = urlParams.get('storeId');
+            
+            console.log('🔍 storeId from URL:', storeId);
+            
+            // ตรวจสอบว่ามีข้อมูลหรือไม่
+            if (!Database.hasData()) {
+                // ถ้าไม่มีข้อมูล ให้โหลดจาก data.json
+                console.log('⚠️ ไม่พบข้อมูลใน localStorage, กำลังโหลดจาก data.json...');
+                const success = await Database.initializeData();
+                if (!success) {
+                    alert('ไม่สามารถโหลดข้อมูลได้');
+                    return;
+                }
+            }
+            
+            // แสดงข้อมูลการร้องเรียน (กรองตามร้านถ้ามี storeId)
+            ComplaintController.displayAllComplaints(storeId);
+        });
+    </script>
+</body>
+</html>
